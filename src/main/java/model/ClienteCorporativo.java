@@ -1,12 +1,14 @@
 package model;
 
+import java.util.ArrayList;
+
 public class ClienteCorporativo extends Cliente {
 
     private String nit;
     private double descuento;
 
-    public ClienteCorporativo(int cedula, String nombre, String direccion, String nit, double descuento) {
-        super(cedula, nombre, direccion);
+    public ClienteCorporativo(int cedula, String nombre, String direccion, String nit, ArrayList<Factura> listaFactura, double descuento) {
+        super(cedula, nombre, direccion, listaFactura);
         this.nit = nit;
         this.descuento = descuento;
     }
@@ -29,5 +31,10 @@ public class ClienteCorporativo extends Cliente {
     @Override
     public double calcularDescuento(double valor) {
         return valor * descuento;
+    }
+
+    @Override
+    public String toString() {
+        return "Cliente Corporativo: " +nombre+ "[Cedula: " +cedula+ ", Direccion: " +direccion+ ", NIT: " +nit+ ", Descuento: " +descuento + "]";
     }
 }

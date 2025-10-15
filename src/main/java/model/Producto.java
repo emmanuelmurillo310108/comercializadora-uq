@@ -2,22 +2,28 @@ package model;
 
 import java.util.ArrayList;
 
-public class Producto {
-    private String codigo;
-    private String descripcion;
-    private double precioUnitario;
-    private int cantidad;
-    private ArrayList<DetalleFactura> listaDetalleFactura;
+public abstract class Producto {
+    protected String codigo;
+    protected String nombre;
+    protected double precioUnitario;
+    protected int cantidad;
+    protected ArrayList<DetalleFactura> listaDetalleFactura;
 
-    public Producto(String codigo, String descripcion, double precioUnitario, int cantidad, ArrayList<DetalleFactura> listaDetalleFactura) {
-        if(codigo.isBlank() || descripcion.isBlank() ||  precioUnitario <= 0) {
-            throw new IllegalArgumentException("Datos ivalidos.");
-        }
+    public Producto(String codigo, String nombre, double precioUnitario, int cantidad, ArrayList<DetalleFactura> listaDetalleFactura) {
+        if (codigo == null || codigo.isBlank())
+            throw new IllegalArgumentException("El codigo no puede estar vacio");
+        if (nombre == null || nombre.isBlank())
+            throw new IllegalArgumentException("El nombre no puede estar vacio");
+        if (precioUnitario <= 0)
+            throw new IllegalArgumentException("El precio unitario debe ser mayor que 0");
+        if (cantidad < 0)
+            throw new IllegalArgumentException("La cantidad no puede ser negativa");
+
         this.codigo = codigo;
-        this.descripcion = descripcion;
+        this.nombre = nombre;
         this.precioUnitario = precioUnitario;
         this.cantidad = cantidad;
-        this.listaDetalleFactura = listaDetalleFactura;
+        this.listaDetalleFactura = new ArrayList<>();
     }
 
 
@@ -29,12 +35,12 @@ public class Producto {
         this.codigo = codigo;
     }
 
-    public String getDescripcion() {
-        return descripcion;
+    public String getNombre() {
+        return nombre;
     }
 
-    public void setDescripcion(String descripcion) {
-        this.descripcion = descripcion;
+    public void setNombre(String nombre) {
+        this.nombre = nombre;
     }
 
     public double getPrecioUnitario() {

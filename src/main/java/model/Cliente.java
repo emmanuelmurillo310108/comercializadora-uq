@@ -3,10 +3,10 @@ package model;
 import java.util.ArrayList;
 
 public abstract class Cliente {
-    private int cedula;
-    private String nombre;
-    private String direccion;
-    private ArrayList<Factura> listaFactura;
+    protected int cedula;
+    protected String nombre;
+    protected String direccion;
+    protected ArrayList<Factura> listaFactura;
 
     public Cliente(int cedula, String nombre, String direccion, ArrayList<Factura> listaFactura) {
             if(nombre.isBlank() || direccion.isBlank()) {
@@ -16,7 +16,7 @@ public abstract class Cliente {
         this.cedula = cedula;
         this.nombre = nombre;
         this.direccion = direccion;
-        this.listaFactura = listaFactura;
+        this.listaFactura = new ArrayList<>();
     }
 
     public int getCedula() {
@@ -52,4 +52,5 @@ public abstract class Cliente {
     }
 
     public abstract double calcularDescuento(double valor);
+
 }

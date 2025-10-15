@@ -123,108 +123,109 @@ public class Empresa {
         return sb.toString();
     }
 
-    //registrar profesor
-    public String registrarProfesor(Profesor profesor) {
-        Profesor existente = buscarProfesor(profesor.getNombre());
+    //registrar producto
+    public String registrarProducto(Producto producto) {
+        Producto existente = buscarProducto(producto.getCodigo());
         if (existente == null) {
-            listaProfesores.add(profesor);
-            return "Profesor registrado:\n" + profesor.toString();
+            listaProductos.add(producto);
+            return "Producto registrado:\n" + producto.toString();
         } else {
-            return "El profesor ya existe.";
+            return "El producto ya existe";
         }
     }
 
-    //buscar profesor
-    public Profesor buscarProfesor(String id) {
-        for (Profesor m : listaProfesores) {
-            if (m.getId().equalsIgnoreCase(id)) {
+    //buscar producto
+    public Producto buscarProducto(String codigo) {
+        for (Producto m : listaProductos) {
+            if (m.getCodigo().equalsIgnoreCase(codigo)) {
                 return m;
             }
         }
         return null;
     }
 
-    //actualizar profesor
-    public String actualizarProfesor(String nuevoTitAcademico, int nuevoAniosExp) {
-        Profesor a = buscarProfesor(nombre);
+    //actualizar producto
+    public String actualizarProducto(Producto producto, double nuevoPrecioUnitario, int nuevaCantidad) {
+        Producto a = buscarProducto(producto.getCodigo());
         if (a != null) {
-            a.setTitAcademico(nuevoTitAcademico);
-            a.setAniosExp(nuevoAniosExp);
-            return "Profesor actualizado:\n" + a.toString();
+            a.setPrecioUnitario(nuevoPrecioUnitario);
+            a.setCantidad(nuevaCantidad);
+            return "Producto actualizado:\n" + a.toString();
         }
-        return "El profesor no existe.";
+        return "El producto no existe";
     }
 
-    //eliminar profesor
-    public String eliminarProfesor(String nombre) {
-        Profesor a = buscarProfesor(nombre);
+    //eliminar producto
+    public String eliminarProducto(Producto producto) {
+        Producto a = buscarProducto(producto.getCodigo());
         if (a != null) {
-            listaProfesores.remove(a);
-            return "Profesor eliminado:\n" + a.toString();
+            listaProductos.remove(a);
+            return "Producto eliminado:\n" + a.toString();
         }
-        return "El profesor no existe.";
+        return "El producto no existe";
     }
 
-    // mostrar profesores
-    public String mostrarProfesores() {
-        if (listaProfesores.isEmpty()) return "No hay profesores registrados.";
-        StringBuilder sb = new StringBuilder("=== LISTA DE PROFESORES ===\n");
-        for (Profesor p : listaProfesores) {
+    // mostrar producto
+    public String mostrarProductos() {
+        if (listaProductos.isEmpty()) return "No hay productos registrados.";
+        StringBuilder sb = new StringBuilder("=== LISTA DE PRODUCTOS ===\n");
+        for (Producto p : listaProductos) {
             sb.append(p.toString()).append("\n");
         }
         return sb.toString();
     }
 
-    //registrar estudiante
-    public String registrarEstudiante(Estudiante estudiante) {
-        Estudiante existente = buscarEstudiante(estudiante.getNombre());
+    //registrar factura
+    public String registrarFactura(Factura factura) {
+        Factura existente = buscarFactura(factura.getCodigo());
         if (existente == null) {
-            listaEstudiantes.add(estudiante);
-            return "Estudiante registrado:\n" + estudiante.toString();
+            listaFacturas.add(factura);
+            return "Factura registrada:\n" + factura.toString();
         } else {
-            return "El estudiante ya existe.";
+            return "La factura ya existe";
         }
     }
 
-    //buscar estudiante
-    public Estudiante buscarEstudiante(String id) {
-        for (Estudiante m : listaEstudiantes) {
-            if (m.getId().equalsIgnoreCase(id)) {
+    //buscar factura
+    public Factura buscarFactura(String codigo) {
+        for (Factura m : listaFacturas) {
+            if (m.getCodigo().equalsIgnoreCase(codigo)) {
                 return m;
             }
         }
         return null;
     }
 
-    //actualizar estudiante
-    public String actualizarEstudiante(int nuevoSemestreActual) {
-        Estudiante a = buscarEstudiante(nombre);
+    //actualizar factura
+    public String actualizarFactura(Factura factura, double nuevoTotal, int nuevaCantidadComprada) {
+        Factura a = buscarFactura(factura.getCodigo());
         if (a != null) {
-            a.setSemestreActual(nuevoSemestreActual);
-            return "Estudiante actualizado:\n" + a.toString();
+            a.setTotal(nuevoTotal);
+            for (DetalleFactura m : a.getListaDetalleFactura()) {
+                m.setCantidadComprada(nuevaCantidadComprada);
+            }
+            return "Factura actualizada:\n" + a.toString();
         }
-        return "El estudiante no existe.";
+        return "La factura no existe";
     }
 
-    //eliminar estudiante
-    public String eliminarEstudiante(String nombre) {
-        Estudiante a = buscarEstudiante(nombre);
+    //eliminar factura
+    public String eliminarFactura(Factura factura) {
+        Factura a = buscarFactura(factura.getCodigo());
         if (a != null) {
-            listaEstudiantes.remove(a);
-            return "Estudiante eliminado:\n" + a.toString();
+            listaFacturas.remove(a);
+            return "Factura eliminada:\n" + a.toString();
         }
-        return "El estudiante no existe.";
+        return "La factura no existe";
     }
 
-    // mostrar estudiantes
-    public String mostrarEstudiantes() {
-        if (listaEstudiantes.isEmpty()) return "No hay estudiantes registrados.";
-        StringBuilder sb = new StringBuilder("=== LISTA DE ESTUDIANTES ===\n");
-        for (Estudiante e : listaEstudiantes) {
+    // mostrar facturas
+    public String mostrarFacturas() {
+        if (listaFacturas.isEmpty()) return "No hay facturas registradas";
+        StringBuilder sb = new StringBuilder("=== LISTA DE FACTURAS ===\n");
+        for (Factura e : listaFacturas) {
             sb.append(e.toString()).append("\n");
         }
         return sb.toString();
     }
-
-
 }
